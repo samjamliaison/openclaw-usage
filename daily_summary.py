@@ -48,11 +48,6 @@ def run():
     t_last30 = totals(last30_events)
     t_month  = totals(month_events)
 
-    # Relative bar: today vs 30-day avg
-    avg_daily_tok = t_last30["tok_total"] / 30 if t_last30["tok_total"] else 1
-    pct_vs_avg = min(t_today["tok_total"] / avg_daily_tok * 100, 100) if avg_daily_tok else 0
-    bar = progress_bar(pct_vs_avg)
-
     # Agent breakdown for today (or yesterday if today empty)
     ref_events = today_events or yest_events
     ref_label  = today if today_events else yesterday
@@ -62,9 +57,6 @@ def run():
 
     lines = [
         f"📊 *OpenClaw Usage — {ref_label}*",
-        f"",
-        f"*Tokens today vs 30d avg:*",
-        f"`{bar}` {pct_vs_avg:.0f}%",
         f"",
         f"*Today:*      {fmt_tokens(t_today['tok_total'])} tokens · {fmt_cost(t_today['cost'])} ({t_today['calls']} calls)",
         f"*Yesterday:*  {fmt_tokens(t_yest['tok_total'])} tokens · {fmt_cost(t_yest['cost'])}",
